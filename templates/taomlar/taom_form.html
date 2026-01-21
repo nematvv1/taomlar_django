@@ -1,0 +1,13 @@
+{% extends 'taomlar/base.html' %}
+
+{% block content %}
+<h2>Taom qo‘shish / yangilash</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Saqlash</button>
+</form>
+
+<a href="{% url 'taom_list' %}">⬅ Orqaga</a>
+{% endblock %}

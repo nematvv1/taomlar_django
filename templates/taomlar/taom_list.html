@@ -1,0 +1,18 @@
+{% extends 'taomlar/base.html' %}
+
+{% block content %}
+<h1>🍽️ Taomlar</h1>
+<a href="{% url 'taom_add' %}">➕ Taom qo‘shish</a>
+<hr>
+
+{% for taom in taomlar %}
+<p>
+<b>{{ taom.name }}</b> — {{ taom.price }} so‘m <br>
+<a href="{% url 'taom_detail' taom.id %}">Ko‘rish</a> |
+<a href="{% url 'taom_update' taom.id %}">Edit</a> |
+<a href="{% url 'taom_delete' taom.id %}">Delete</a>
+</p>
+{% empty %}
+<p>Hozircha taom yo‘q</p>
+{% endfor %}
+{% endblock %}

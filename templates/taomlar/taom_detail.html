@@ -1,0 +1,9 @@
+{% extends 'taomlar/base.html' %}
+
+{% block content %}
+<h1>{{ taom.name }}</h1>
+<p>Narxi: {{ taom.price }} so‘m</p>
+<p>{{ taom.description }}</p>
+
+<a href="{% url 'taom_list' %}">⬅ Orqaga</a>
+{% endblock %}
