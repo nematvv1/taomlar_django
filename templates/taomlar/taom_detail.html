@@ -1,9 +1,16 @@
 {% extends 'taomlar/base.html' %}
 
 {% block content %}
-<h1>{{ taom.name }}</h1>
-<p>Narxi: {{ taom.price }} so‘m</p>
-<p>{{ taom.description }}</p>
+<div class="detail-page">
+    <div class="detail-card">
+        <h1 class="detail-title">{{ taom.name }}</h1>
 
-<a href="{% url 'taom_list' %}">⬅ Orqaga</a>
+        <div class="detail-info">
+            <p class="price">Narxi: <span>{{ taom.price }} so‘m</span></p>
+            <p class="desc">{{ taom.description }}</p>
+        </div>
+
+        <a href="{% url 'taom_list' %}" class="back-btn">⬅ Orqaga</a>
+    </div>
+</div>
 {% endblock %}

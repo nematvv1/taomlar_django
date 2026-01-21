@@ -1,18 +1,29 @@
 {% extends 'taomlar/base.html' %}
 
 {% block content %}
-<h1>🍽️ Taomlar</h1>
-<a href="{% url 'taom_add' %}">➕ Taom qo‘shish</a>
-<hr>
+<div class="list-page">
+    <div class="list-header">
+        <h1>🍽️ Taomlar</h1>
+        <a href="{% url 'taom_add' %}" class="btn btn-add">➕ Taom qo‘shish</a>
+    </div>
 
-{% for taom in taomlar %}
-<p>
-<b>{{ taom.name }}</b> — {{ taom.price }} so‘m <br>
-<a href="{% url 'taom_detail' taom.id %}">Ko‘rish</a> |
-<a href="{% url 'taom_update' taom.id %}">Edit</a> |
-<a href="{% url 'taom_delete' taom.id %}">Delete</a>
-</p>
-{% empty %}
-<p>Hozircha taom yo‘q</p>
-{% endfor %}
+    <div class="taom-list">
+        {% for taom in taomlar %}
+        <div class="taom-card">
+            <div class="taom-main">
+                <h3>{{ taom.name }}</h3>
+                <p class="taom-price">{{ taom.price }} so‘m</p>
+            </div>
+
+            <div class="taom-actions">
+                <a href="{% url 'taom_detail' taom.id %}" class="action-btn">Ko‘rish</a>
+                <a href="{% url 'taom_update' taom.id %}" class="action-btn">Edit</a>
+                <a href="{% url 'taom_delete' taom.id %}" class="action-btn danger">Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty">Hozircha taom yo‘q</p>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}

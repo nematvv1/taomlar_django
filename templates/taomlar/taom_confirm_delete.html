@@ -1,12 +1,16 @@
 {% extends 'taomlar/base.html' %}
 
 {% block content %}
-<h2>{{ taom.name }} ni o‘chirasizmi?</h2>
+<div class="delete-page">
+    <div class="delete-card">
+        <h2 class="title">{{ taom.name }} ni o‘chirasizmi?</h2>
+        <p class="subtitle">Bu amalni qaytarib bo‘lmaydi. Iltimos, diqqat bilan tasdiqlang.</p>
 
-<form method="post">
-    {% csrf_token %}
-    <button class="danger">Ha, o‘chir</button>
-</form>
-
-<a href="{% url 'taom_list' %}">Bekor qilish</a>
+        <form method="post" class="form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Ha, o‘chir</button>
+            <a href="{% url 'taom_list' %}" class="btn btn-secondary cancel">Bekor qilish</a>
+        </form>
+    </div>
+</div>
 {% endblock %}

@@ -3,11 +3,248 @@
 <head>
     <title>Taomlar</title>
     <style>
-        body { font-family: Arial; background: #f4f6f8; padding: 40px; }
-        .box { background: white; padding: 20px; border-radius: 10px; max-width: 700px; margin: auto; }
-        a { text-decoration: none; color: #007bff; }
-        button { padding: 8px 14px; border: none; border-radius: 6px; background: #28a745; color: white; }
-        .danger { background: #dc3545; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* ====== UMUMIY BUTTON ====== */
+        .btn{
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-add{
+            background: #28a745;
+            color: #fff;
+        }
+
+        .btn-danger{
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .btn-cancel{
+            background: #6c757d;
+            color: #fff;
+        }
+
+        .btn-blue{
+            background: #007bff;
+            color: #fff;
+        }
+
+        /* ====== LIST PAGE ====== */
+        .list-header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .list-header h1{
+            margin: 0;
+            font-size: 30px;
+            color: #333;
+        }
+
+        .taom-list{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .taom-card{
+            background: #fff;
+            padding: 18px 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .taom-main h3{
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .taom-price{
+            margin: 5px 0 0;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .taom-actions{
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ====== DETAIL PAGE ====== */
+        .detail-page{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .detail-card{
+            background: #fff;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .detail-title{
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .price{
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .price span{
+            color: #1d7a8c;
+        }
+
+        .desc{
+            margin-top: 10px;
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .back-btn{
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: #6c757d;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ====== FORM PAGE ====== */
+        .form-page{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .form-card{
+            background: #fff;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .form-title{
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .form{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form p{
+            margin: 0;
+        }
+
+        .form label{
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .form input, .form textarea{
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .form textarea{
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ====== DELETE PAGE ====== */
+        .delete-page{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .delete-card{
+            background: #fff;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+        }
+
+        .title{
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle{
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-delete{
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .danger{
+            background: #dc3545;
+        }
+
+        /* ====== umumiy link ====== */
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
     </style>
 </head>
 <body>
